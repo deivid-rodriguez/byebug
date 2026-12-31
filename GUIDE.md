@@ -1330,6 +1330,18 @@ possible to enclose it in a conditional expression, for example
 byebug if "bar" == foo and 20 == iter_count
 ```
 
+If a `byebug` call stops you on every iteration of a loop, you can skip
+future calls by entering these commands at the prompt.
+
+```console
+(byebug) Byebug.mode = :off
+:off
+(byebug) continue
+```
+
+While `Byebug.mode` is `:off`, the entire process ignores `byebug` calls,
+including those outside the loop. Breakpoints set with `break` still work.
+
 ### Restarting Byebug
 
 You can restart the program using `restart [program args]`. This is a re-exec -
